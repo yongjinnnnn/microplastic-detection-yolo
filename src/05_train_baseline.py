@@ -10,13 +10,18 @@ DATASET = (
     / "dataset.yaml"
 )
 
+MODEL_PATH = PROJECT_ROOT / "yolo11n.pt"
+
+if not MODEL_PATH.exists():
+    raise FileNotFoundError(f"Pretrained model not found: {MODEL_PATH}")
+
 
 # ============================================================
 # BASE MODEL
 # ============================================================
 
 model = YOLO(
-    "yolo11n.pt"
+    str(MODEL_PATH)
 )
 
 

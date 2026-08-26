@@ -70,6 +70,36 @@ Results will be added after model training.
 - NumPy
 - Matplotlib
 
+## Running the pipeline
+
+Create and activate a virtual environment, then install dependencies:
+
+```powershell
+py -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip
+pip install -r requirements.txt
+```
+
+Run the scripts from the project root in this order. Run one training
+experiment at a time:
+
+```powershell
+python src\01_check_dataset.py
+python src\02_convert_annotations.py
+python src\03_validate_yolo_dataset.py
+python src\05_train_baseline.py
+python src\06_train_960.py
+python src\07_train_1280.py
+python src\08_evaluate.py
+python src\09_predict.py
+python src\10_compare_experiments.py
+```
+
+Keep the pretrained `yolo11n.pt` file in the project root. Training outputs
+are written to `runs/`; evaluation and comparison outputs are written to
+`results/`.
+
 ## Future Improvements
 
 - Hyperparameter optimization

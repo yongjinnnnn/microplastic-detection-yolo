@@ -1,4 +1,5 @@
 from pathlib import Path
+import sys
 from PIL import Image
 
 
@@ -59,7 +60,7 @@ def validate_split(
     else:
 
         print(
-            "✓ Every image has a label."
+            "[OK] Every image has a label."
         )
 
     if extra_labels:
@@ -75,7 +76,7 @@ def validate_split(
     else:
 
         print(
-            "✓ Every label has an image."
+            "[OK] Every label has an image."
         )
 
     invalid_images = []
@@ -202,26 +203,33 @@ def validate_split(
     ):
 
         print(
-            "\n✓ DATASET VALIDATION PASSED"
+            "\n[OK] DATASET VALIDATION PASSED"
         )
+
+        return True
 
     else:
 
         print(
-            "\n✗ DATASET VALIDATION FAILED"
+            "\nERROR: DATASET VALIDATION FAILED"
         )
+
+        return False
 
 
 if __name__ == "__main__":
 
-    validate_split(
+    train_valid = validate_split(
         DATASET_ROOT / "images" / "train",
         DATASET_ROOT / "labels" / "train",
         "train"
     )
 
-    validate_split(
+    validation_valid = validate_split(
         DATASET_ROOT / "images" / "val",
         DATASET_ROOT / "labels" / "val",
         "validation"
     )
+
+    if not (train_valid and validation_valid):
+        sys.exit(1)
