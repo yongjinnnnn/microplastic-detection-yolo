@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+
+# Virtual environment
+.venv/
+venv/
+env/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# YOLO training outputs
+runs/
+
+# Model weights
+*.pt
+*.onnx
+
+# Raw dataset
+data/raw/
+
+# Generated YOLO dataset
+data/yolo/
+
+# Temporary files
+*.tmp
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
