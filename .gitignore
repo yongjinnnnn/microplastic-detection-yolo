@@ -30,3 +30,13 @@ data/yolo/
 # OS
 .DS_Store
 Thumbs.db
+
+# Python environments
+*.egg-info/
+
+# Experiment outputs
+runs/
+results/*.log
+
+# Local project inspection files
+project_tree.txt

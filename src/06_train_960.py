@@ -1,53 +1,24 @@
-from pathlib import Path
-
 from ultralytics import YOLO
 
+MODEL = r"C:\Users\User\microplastic-detection-yolo\yolo11n.pt"
+DATASET = r"C:\Users\User\microplastic-detection-yolo\dataset.yaml"
+def main():
+    model = YOLO(r"yolo11n.pt")
 
-PROJECT_ROOT = Path(__file__).resolve().parents[1]
+    model.train(
+        data=r"dataset.yaml",
+        imgsz=960,
+        epochs=50,
+        batch=8,
+        device=0,
+        workers=0,
+        project=r"runs",
+        name="resolution_960",
+        patience=15,
+        amp=True,
+        plots=True,
+        seed=42
+    )
 
-DATASET = (
-    PROJECT_ROOT
-    / "dataset.yaml"
-)
-
-MODEL_PATH = PROJECT_ROOT / "yolo11n.pt"
-
-if not MODEL_PATH.exists():
-    raise FileNotFoundError(f"Pretrained model not found: {MODEL_PATH}")
-
-
-model = YOLO(
-    str(MODEL_PATH)
-)
-
-
-model.train(
-
-    data=str(DATASET),
-
-    epochs=50,
-
-    imgsz=960,
-
-    batch=8,
-
-    workers=2,
-
-    project=str(
-        PROJECT_ROOT / "runs"
-    ),
-
-    name="resolution_960",
-
-    pretrained=True,
-
-    seed=42,
-
-    patience=15,
-
-    save=True,
-
-    plots=True,
-
-    val=True,
-)
+if __name__ == "__main__":
+    main()
